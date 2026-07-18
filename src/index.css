@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-background-custom: #0B0F14;
+  --color-secondary-custom: #11161C;
+  --color-border-custom: #1D232B;
+  --color-text-custom: #F8FAFC;
+  --color-muted-custom: #8B949E;
+  --color-accent-custom: #3B82F6;
+  --color-accent-hover: #60A5FA;
+  --color-success-custom: #00D084;
+}
+
+/* Base resets & custom scrollbar styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: #0B0F14;
+    color: #F8FAFC;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Custom high-end scrollbars styled like VS Code */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0B0F14;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #1D232B;
+    border-radius: 4px;
+    border: 2px solid #0B0F14;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3B82F6;
+  }
+}
+
+/* Custom glow utility effects */
+.glow-border {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glow-border:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+}
+
+.glow-success {
+  box-shadow: 0 0 15px rgba(0, 208, 132, 0.25);
+}
+
+/* Cursor blink for terminal and hero typing elements */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* Engineering schematic grid backdrop background pattern */
+.bg-schematic {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(29, 35, 43, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 35, 43, 0.4) 1px, transparent 1px);
+}
+
+.bg-dot-matrix {
+  background-size: 20px 20px;
+  background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1.5px, transparent 1.5px);
+}
+
+/* Sub-millisecond numbers ticker */
+.counter-gradient {
+  background: linear-gradient(135deg, #F8FAFC 0%, #8B949E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
