@@ -708,9 +708,7 @@ docker-compose up -d --build --scale worker=12`}
                     Work Experience
                   </h2>
                   <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
-                    Chronological milestones tracking architectural
-                    contributions and production metrics. Click any node to
-                    expand details and achievements.
+                    Click any node to view the responsibilities, achievements, and details.
                   </p>
                 </div>
 
