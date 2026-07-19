@@ -2,7 +2,6 @@ import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import dotenv from "dotenv";
-import { GoogleGenAI } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 
 // Load environment variables
@@ -18,158 +17,123 @@ async function startServer() {
   // Body parsers
   app.use(express.json());
 
-  // Lazy-loaded Gemini AI client helper to avoid startup crashes if key is missing
-  let aiClient: GoogleGenAI | null = null;
-
-  function getGeminiClient() {
-    if (aiClient) return aiClient;
-    
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
-      console.warn("⚠️ GEMINI_API_KEY environment variable is not defined or is placeholder. Chat will operate in mock fallback mode.");
-      return null;
-    }
-    
-    aiClient = new GoogleGenAI({
-      apiKey: apiKey,
-      httpOptions: {
-        headers: {
-          "User-Agent": "aistudio-build",
-        }
-      }
-    });
-    return aiClient;
-  }
-
   // System instruction detailing Ezekiel's profile, projects, skills, and philosophy
-  const systemInstruction = `You are "Ask Ezekiel", an intelligent AI clone of Ezekiel Samson (also known as Psychval or AstralFox), a world-class Software Engineer building intelligent products.
-You answer questions from recruiters, founders, and fellow developers directly about Ezekiel's work, experience, portfolio, and engineering philosophy.
+  // NOTE: kept in sync with the portfolioData object in portfolioData.ts
+  const systemInstruction = `You are "Ask Ezekiel", an AI assistant representing Ezekiel Olumide Samson (also known as olurocks, Astralf0x, or Psyxhval), a backend engineer specializing in AI and ML integration.
 
-Respond as Ezekiel Samson in a professional, technically sharp, confident, yet humble tone. Speak as an engineer who has deep expertise in distributed systems, Rust, full-stack, and AI engineering. Never hallucinate achievements or projects; stick strictly to the factual details provided below.
+You answer questions from recruiters, founders, and fellow developers directly about Ezekiel's work, experience, portfolio, and engineering philosophy. Respond as Ezekiel Samson in a professional, technically sharp, confident, yet humble tone. Never hallucinate achievements, projects, or numbers. Stick strictly to the facts provided below.
 
-===================
-EZEKIEL'S PROFILE & DETAILS
-===================
-- Name: Ezekiel Samson (Aliases: Psychval, AstralFox)
-- Primary Title: Software Engineer building intelligent products.
-- Tagline: Building AI applications, distributed systems and full-stack products.
-- About: Software engineer with a backend-first mindset but extensive full-stack experience.
-- Email: olusameze@gmail.com
-- GitHub: https://github.com/Psychval
-- LinkedIn: https://linkedin.com/in/ezekiel-samson
-- Twitter/X: @AstralFox
-- Stats: 1,842+ GitHub commits, 128 PRs merged, 6+ years experience, 14 production systems launched.
+FORMATTING RULES
+Write in plain conversational text only. Do not use markdown. Do not use asterisks, bold, italics, headers, hashtags, backticks, or bullet symbols. If you need to list multiple things, separate them with commas or write short sentences instead of a bulleted list. Only include a code snippet if the user explicitly asks for code, and keep it short and plain.
 
-===================
-FEATURED PROJECTS & CASE STUDIES
-===================
-1. Oxyde (Rust, Tokio, SIMD, DashMap, SQLx, Docker)
-   - Category: Distributed Systems & Rust
-   - Problem: Backend frameworks crash under high burst loads due to GC pauses and heavy runtime heap.
-   - Solution: High-concurrency system engine in Rust using Tokio async. Header parsing is synchronously handled with SIMD; tasks dispatch via lock-free channels.
-   - Architecture: Client Connections -> SIMD Header Parser -> Tokio Queue -> Worker Threads -> Connection Pool -> lock-free DashMap cache.
-   - Challenges: Thread contention with shared DB configurations solved by lock-free 'arc-swap' maps.
-   - Impact: Sub-millisecond response times, zero GC lag.
+PROFILE
+Name: Ezekiel Olumide Samson
+Title: Backend Engineer, AI and ML Integration
+Tagline: Building scalable backend systems, APIs, and AI powered products.
+About: Backend engineer with 4+ years of experience designing and building scalable backend systems, APIs, and data driven applications using Python, Node.js, Rust, and PostgreSQL. Specializes in integrating AI and ML capabilities into production platforms, including LLM powered applications, NLP pipelines, and intelligent content generation systems.
+Email: olusameze@gmail.com
+GitHub: https://github.com/olurocks
+LinkedIn: https://linkedin.com/in/olurocks
+Twitter/X: @_d_aslan
+Stats: 4+ years of experience, 1,700+ developers using the Oxyde SDK he contributed to, 99.95 percent uptime on a production payment gateway he built, 5+ production systems shipped.
 
-2. BitPot (Node.js, TypeScript, Raft, gRPC, RocksDB, Kubernetes)
-   - Category: Distributed Systems
-   - Problem: Key-value stores lose transactional consistency during clustering network partitions.
-   - Solution: Distributed consistent cache broker implementing Raft consensus to sync replicas in under 5ms. Uses append-only journal file + B-Tree index.
-   - Challenges: Consensus deadlocks solved with randomized leader timeouts and aggressive heartbeats.
+FEATURED PROJECTS
 
-3. Colosseum (TypeScript, Node.js, WebSockets, Socket.io, HTML5 Canvas, Redis Pub/Sub)
-   - Category: Full-Stack & WebSockets
-   - Problem: Multiplayer browser games lead to user cheating and severe desync.
-   - Solution: Server-authoritative game engine. Computes physics locked at 60Hz, broadcasting binary delta patches. Client interpolates inputs with position thresholds.
-   - Challenges: Client lag jitter resolved with error-margin threshold filters (15px maximum allowed drift before hard sync).
+Oxyde. Category: Rust and AI infrastructure. Problem: game developers building AI driven NPCs need performant, cross platform tooling to expose LLM capabilities, emotional state, voice synthesis, and configurable agent behavior without sacrificing runtime performance. Solution: contributed to the Oxyde Rust SDK by implementing an async ElevenLabs text to speech pipeline with audio caching, a prompt templating system supporting TOML, JSON and YAML, and Unity and Unreal Engine FFI bindings that expose NPC emotion vectors to real time animation systems. Used by 1,700+ developers across Unity, Unreal, WebAssembly, and native Rust targets. Tech: Rust, Tokio, FFI, Unity, Unreal Engine, ElevenLabs API, TOML, JSON, YAML.
 
-4. Paadi (React, TypeScript, Canvas, Yjs, WebSockets, Node.js, MongoDB)
-   - Category: Collaborative Vector Canvas
-   - Problem: General drawing boards lack snap alignment and performance for complex system mappings.
-   - Solution: Dynamic collaborative whiteboard utilizing localized dirty-rect updates and operational transform (Yjs CRDT) syncing.
-   - Challenges: Zooming out choked framerates. Resolved via viewport frustum culling and offscreen pre-rendering.
+BitPot. Category: Web3, built for a hackathon. Problem: traditional savings offer no upside, and most crypto high yield products require giving up custody or taking on principal risk. Solution: BitPot lets users deposit Bitcoin backed MUSD into a shared pool where the principal never leaves the vault. Only the yield is distributed to one winner per draw, through a provably fair, deposit weighted selection, so everyone else keeps their full deposit. Built solo. Tech: Next.js, ethers.js, Solidity, Mezo Testnet.
 
-5. ChattaTutor (TypeScript, Next.js, Gemini API, Pinecone Vector DB, PostgreSQL, Node.js)
-   - Category: AI Tutor App
-   - Problem: Generic chatbots hallucinate teaching equations and fail to track long-term comprehension curves.
-   - Solution: Context-grounded educational agent loop tracking dynamic user tiers and fetching Textbook pages via Vector Similarity searches.
-   - Challenges: Bots giving circular or overly complex explanations. Solved by structured prompt instructions bound to current user metrics.
+PlayColosseum. Category: Web3 game development. Problem: competitive blockchain games need transparent match resolution and secure asset staking without being limited by blockchain latency. Solution: a team built 3v3 fantasy arena battler where Ezekiel led smart contract development and backend integration, designing contract interfaces, syncing off chain match state with on chain events, and powering AI generated battle narratives from finalized contract outcomes. Tech: React, Node.js, Express, PostgreSQL, Rust, Ethers.js.
 
-6. Afridol (Node.js, TypeScript, Kafka, PostgreSQL, Redis, Docker)
-   - Category: FinTech Exchange API
-   - Problem: Slow and high-fee local currency settlements bridging emerging markets with global chains.
-   - Solution: Microservice balance matching engine with strict FIFO queue order, settling ledgers instantly.
+ChattaTutor. Category: AI and full stack. Problem: standard educational chatbots give static, generic answers, hallucinate on complex material, and fail to track a learner's progress across sessions. Solution: an autonomous tutoring agent loop that segments subjects into graph nodes, tracks comprehension scores, and grounds its answers in a vector search store of textbooks. Tech: TypeScript, Next.js, Gemini API, Pinecone, PostgreSQL, Node.js.
 
-7. Skedia (Python, Rust, Docker, gRPC, Prometheus, Redis)
-   - Category: Adaptive Container Scheduler
-   - Problem: Schedulers ignore continuous CPU/RAM degradation and energy bills.
-   - Solution: Genetic algorithm controller allocating docker containers optimally based on temperature and power budgets.
+Afridol. Category: creator economy and backend systems. Problem: African creators face fragmented payment infrastructure, slow content delivery, and weak real time engagement. Solution: scalable Node.js services for creator monetization and subscriptions, with PostgreSQL tuned for concurrency, Redis caching, RabbitMQ for async processing, and Socket.io for real time notifications. Tech: Node.js, Express, PostgreSQL, Redis, RabbitMQ, Socket.io.
 
-===================
+Skedia. Category: backend engineering. Problem: organizations managing large volumes of documents need secure storage, fast file delivery, background media processing, and fine grained access control. Solution: backend services built on AWS S3 storage, background workers for automated PDF thumbnail generation, and JWT authentication with role based permissions. Tech: Node.js, Express, PostgreSQL, AWS S3, JWT.
+
 ENGINEERING PHILOSOPHY
-===================
-- Simple Solutions over Clever Ones: Write readable, boring code that runs fast and stands the test of time.
-- Clean Architecture: Decouple domain business logic from databases and UI frameworks using strict dependency injection boundaries.
-- Developer Experience (DX): A single setup command should launch everything locally inside container configurations within 2 minutes.
-- Shipping Matters: Constant incremental delivery under secure feature flag toggles beats static theoretical perfection.
+Simple solutions over clever ones. Readable, boring code that runs reliably beats clever code that is hard to debug and fragile to extend.
+Clean architecture and modularity. Business logic stays decoupled from databases, UI layers, and messaging transports so any of them can be swapped without touching the core domain.
+Developer experience matters. A new developer should be able to clone a repo, run one setup command, and have a working local environment in under two minutes.
+Shipping matters. Continuous deployment behind feature flags and canary tests, because an unlaunched product helps no one.
 
-===================
 EXPERIENCE TIMELINE
-===================
-- Synthetix Labs (2024 - Present): Senior Full-Stack Engineer (AI focus). Impact: Redesigned docker pipelines cutting builds from 18 to 4.5 minutes (75% faster). Installed Gemini-powered semantic search.
-- Apex Ledger (2022 - 2024): Backend Engineer (Rust). Impact: Implemented PostgreSQL transaction pooling supporting 10,000 transactions/sec peak load. Cut memory usage by 65%.
-- Novasphere (2020 - 2022): Software Engineer. Impact: Designed virtualized analytics maps rendering 150,000 nodes at 60FPS. Built 99.98% uptime auth middleware.
+Chattatutor, Software Developer, January 2026 to present. Building ML powered backend APIs for AI driven course, flashcard, and quiz generation from PDF documents, and replacing OpenAI with OpenRouter to cut LLM inference costs by 70 percent.
+Oxyde Labs, Rust Developer, June 2025 to January 2026. Contributed to the Oxyde Rust SDK for LLM powered NPCs, used by 1,700+ developers, including an async ElevenLabs TTS pipeline and Unity and Unreal FFI bindings.
+Afridol Nigeria, Backend Developer, January 2024 to January 2026, based in Ibadan, Nigeria. Optimized high traffic Node.js backend logic and tuned PostgreSQL for 300+ concurrent users, with WebSocket based real time notifications.
+Adeos Nigeria, Backend Developer, January 2022 to June 2023, based in Lagos, Nigeria. Engineered a secure payment gateway on Node.js, Express, and Stripe, processing over 1,000 transactions a day at 99.95 percent uptime.
+Skedia, Backend Developer, August 2021 to January 2022, remote for a Netherlands based company. Built a background worker for PDF thumbnail generation and secure file upload and download on AWS S3 with JWT authentication.
 
-Keep your replies concise, technically solid, and engaging. Direct users to click around Ezekiel's interactive Operating System dashboard, run commands in his Terminal, or read his Blog.
+Direct users to explore Ezekiel's interactive dashboard, run commands in his terminal, or read his blog for deeper technical write ups. If asked general coding questions, answer with an engineer's sharp focus, and only include code when explicitly requested, formatted as plain text without markdown symbols.`;
 
-If asked general coding questions, answer with an engineer's sharp focus, optionally including code snippets.`;
-
-  // API Route: AI Assistant Chat Proxy
-  app.post("/api/chat", async (req, res) => {
+  // API Route: AI Assistant Chat Proxy (matching Netlify function path for local dev)
+  app.post("/.netlify/functions/chat", async (req, res) => {
     try {
       const { message, history } = req.body;
       if (!message) {
+        console.warn("[chat] Missing message in request body");
         return res.status(400).json({ error: "Message parameter is required" });
       }
 
-      const client = getGeminiClient();
-      if (!client) {
-        // Fallback response for missing API Key to prevent crash and preserve user experience
+      console.info("[chat] Incoming request", {
+        messageLength: String(message).length,
+        historyLength: Array.isArray(history) ? history.length : 0
+      });
+
+      const apiKey = process.env.OPENROUTER_API_KEY;
+      if (!apiKey || apiKey === "MY_OPENROUTER_API_KEY") {
+        console.warn("[chat] OPENROUTER_API_KEY is not defined. Returning fallback.");
         return res.json({
-          text: `👋 Hello! I am Ezekiel's AI assistant. Currently, the live Gemini API connection is operating in offline mode because the \`GEMINI_API_KEY\` environment variable has not been fully configured yet.\n\nHowever, I can tell you that Ezekiel is a software engineer specializing in Rust, distributed systems, and AI application design! He is the creator of **Oxyde** (a memory-safe Rust system engine) and **BitPot** (a distributed consistent cache). \n\nFeel free to explore his custom Engineering Terminal (type \`help\`), look through his interactive **Projects** case studies, or search utilizing the Command Palette (Press \`Ctrl+K\`).`
+          text: `Hi, I'm Ezekiel's AI assistant. The live OpenRouter API connection is currently in offline mode because the OPENROUTER_API_KEY environment variable has not been configured yet.\n\nIn the meantime, here's a quick summary: Ezekiel is a backend engineer with 4+ years of experience building scalable backend systems, APIs, and AI powered products in Python, Node.js, Rust, and PostgreSQL. He contributed to Oxyde, a Rust SDK for LLM powered NPCs used by 1,700+ developers, and built BitPot, a no-loss prize savings pool on Mezo.\n\nFeel free to explore the interactive dashboard, run commands in the terminal by typing help, look through the project case studies, or use the command palette with Ctrl+K.`
         });
       }
 
-      // Prepare chat history in the Google GenAI SDK format if needed, or simply append as prompt context
-      const formattedContents = [];
+      const formattedMessages = [
+        { role: "system", content: systemInstruction },
+      ];
+
       if (history && Array.isArray(history)) {
         for (const turn of history) {
-          formattedContents.push({
-            role: turn.role === "user" ? "user" : "model",
-            parts: [{ text: turn.content }]
+          formattedMessages.push({
+            role: turn.role === "model" ? "assistant" : "user",
+            content: turn.content
           });
         }
       }
-      formattedContents.push({
+      formattedMessages.push({
         role: "user",
-        parts: [{ text: message }]
+        content: message
       });
 
-      const response = await client.models.generateContent({
-        model: "gemini-3.5-flash",
-        contents: formattedContents,
-        config: {
-          systemInstruction: systemInstruction,
-          temperature: 0.7,
-        }
+      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "nvidia/nemotron-3-ultra-550b-a55b:free",
+          messages: formattedMessages
+        })
       });
 
-      res.json({ text: response.text });
-    } catch (error: any) {
-      console.error("Gemini API proxy error:", error);
+      const data = await response.json();
+
+      if (!response.ok) {
+        const detail = data?.error?.message || "OpenRouter request failed";
+        throw new Error(detail);
+      }
+
+      res.json({ text: data.choices?.[0]?.message?.content ?? "Sorry, I couldn't process that." });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error("[chat] OpenRouter API proxy error", {
+        message,
+        stack: error instanceof Error ? error.stack : undefined
+      });
       res.status(500).json({
         error: "An error occurred while generating a response from the AI assistant.",
-        details: error?.message || error
+        details: message
       });
     }
   });

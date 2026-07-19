@@ -32,6 +32,32 @@ export default function AiAssistant({ isOpen, onToggle }: AiAssistantProps) {
     "How did you build Colosseum?"
   ];
 
+  const getFallbackReply = (message: string) => {
+    const normalized = message.toLowerCase().trim();
+
+    if (normalized.includes("bitpot")) {
+      return "BitPot is a distributed systems project focused on consistency and reliability. Ezekiel approached it as a high-availability storage and coordination system with strong consensus ideas and resilient architecture.";
+    }
+
+    if (normalized.includes("rust")) {
+      return "Ezekiel's Rust work centers on performance, safety, and systems-level engineering. He tends to favor memory-safe architecture, low-latency patterns, and clear abstractions over clever shortcuts.";
+    }
+
+    if (normalized.includes("colosseum")) {
+      return "Colosseum is a real-time, multiplayer-style product built around authoritative game logic and responsive networking. It reflects Ezekiel's interest in web sockets, gameplay synchronization, and clean client/server separation.";
+    }
+
+    if (normalized.includes("ai project") || normalized.includes("ai projects") || normalized.includes("project")) {
+      return "Ezekiel's portfolio includes projects like Oxyde, BitPot, Colosseum, and other backend-driven systems that blend AI, distributed infrastructure, and polished product thinking.";
+    }
+
+    if (normalized.includes("what can you do") || normalized.includes("help")) {
+      return "I can help you learn about Ezekiel's background, Rust experience, distributed systems work, and his featured projects like Oxyde, BitPot, and Colosseum.";
+    }
+
+    return "I’m currently using the built-in portfolio fallback response. Ezekiel is a software engineer focused on Rust, distributed systems, AI product work, and full-stack products with strong engineering discipline.";
+  };
+
   // Auto-scroll to bottom of chat
   useEffect(() => {
     if (containerRef.current) {
@@ -50,13 +76,22 @@ export default function AiAssistant({ isOpen, onToggle }: AiAssistantProps) {
     if (!textToSend.trim() || isLoading) return;
 
     const userMessage = textToSend.trim();
+    const historyPayload = messages.map((m) => ({
+      role: m.role,
+      content: m.content
+    }));
+
     setInput("");
     setError(null);
     setMessages((prev) => [...prev, { role: "user", content: userMessage }]);
     setIsLoading(true);
 
     try {
-      // const response = await fetch("/api/chat", {
+      console.info("[AiAssistant] Sending chat request", {
+        messageLength: userMessage.length,
+        historyLength: historyPayload.length
+      });
+
       const response = await fetch("/.netlify/functions/chat", {
         method: "POST",
         headers: {
@@ -64,27 +99,43 @@ export default function AiAssistant({ isOpen, onToggle }: AiAssistantProps) {
         },
         body: JSON.stringify({
           message: userMessage,
-          history: messages.map((m) => ({
-            role: m.role,
-            content: m.content
-          }))
+          history: historyPayload
         })
       });
 
-      if (!response.ok) {
-        throw new Error("Server responded with an error");
+      const responseText = await response.text();
+      let data: any = null;
+
+      try {
+        data = responseText ? JSON.parse(responseText) : null;
+      } catch {
+        data = null;
       }
 
-      const data = await response.json();
-      setMessages((prev) => [...prev, { role: "model", content: data.text || "I was unable to process that request." }]);
-    } catch (err: any) {
-      console.error(err);
-      setError("Failed to transmit query. Verify connection and retry.");
+      if (!response.ok) {
+        const errorMessage = data?.details || data?.error || `Request failed with status ${response.status}`;
+        console.error("[AiAssistant] Request failed", {
+          status: response.status,
+          error: errorMessage,
+          body: responseText
+        });
+        throw new Error(errorMessage);
+      }
+
+      if (!data?.text) {
+        throw new Error("Assistant returned an empty response.");
+      }
+
+      setMessages((prev) => [...prev, { role: "model", content: data.text }]);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Unknown chat error";
+      console.error("[AiAssistant] Chat request failed", { error: message });
+      setError("Unable to reach the assistant right now.");
       setMessages((prev) => [
         ...prev,
         {
           role: "model",
-          content: "⚠️ I am experiencing a brief connection bottleneck. You can check Ezekiel's Projects or timeline directly on the dashboard pages!"
+          content: getFallbackReply(userMessage)
         }
       ]);
     } finally {

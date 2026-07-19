@@ -67,10 +67,16 @@ interface FileItem {
 const filesList: FileItem[] = [
   { id: "hero", name: "home.tsx", icon: "tsx", colorClass: "text-blue-400" },
   {
-    id: "projects",
-    name: "projects.rs",
-    icon: "rs",
-    colorClass: "text-orange-400",
+    id: "experience",
+    name: "experience.md",
+    icon: "md",
+    colorClass: "text-red-400",
+  },
+  {
+    id: "opensource",
+    name: "open_source.git",
+    icon: "git",
+    colorClass: "text-pink-400",
   },
   {
     id: "focus",
@@ -79,28 +85,22 @@ const filesList: FileItem[] = [
     colorClass: "text-amber-400",
   },
   {
-    id: "philosophy",
-    name: "philosophy.ts",
-    icon: "ts",
-    colorClass: "text-teal-400",
-  },
-  {
-    id: "experience",
-    name: "experience.md",
-    icon: "md",
-    colorClass: "text-red-400",
-  },
-  {
     id: "stack",
     name: "tech_stack.yaml",
     icon: "yaml",
     colorClass: "text-purple-400",
   },
   {
-    id: "opensource",
-    name: "open_source.git",
-    icon: "git",
-    colorClass: "text-pink-400",
+    id: "philosophy",
+    name: "philosophy.ts",
+    icon: "ts",
+    colorClass: "text-teal-400",
+  },
+  {
+    id: "projects",
+    name: "projects.rs",
+    icon: "rs",
+    colorClass: "text-orange-400",
   },
   { id: "blog", name: "blog.mdx", icon: "mdx", colorClass: "text-emerald-400" },
   {
@@ -447,6 +447,14 @@ export default function App() {
 
       {/* CORE WORKSPACE SPLIT PANE GRID */}
       <div className="flex-1 min-h-0 flex overflow-hidden relative">
+        {/* Mobile backdrop overlay — closes drawer on outside click */}
+        {explorerOpen && (
+          <div
+            className="fixed inset-0 z-20 bg-black/40 lg:hidden"
+            onClick={() => setExplorerOpen(false)}
+          />
+        )}
+
         {/* LEFT SIDEBAR: FILE EXPLORER */}
         <aside
           className={`w-60 bg-[#0B0F14] border-r border-[#1D232B] flex flex-col shrink-0 select-none z-30 transition-transform lg:translate-x-0 lg:static absolute top-0 bottom-0 left-0 ${explorerOpen ? "translate-x-0" : "-translate-x-full lg:flex"}`}
@@ -476,8 +484,8 @@ export default function App() {
                       key={file.id}
                       onClick={() => scrollToSection(file.id)}
                       className={`w-full flex items-center justify-between px-2 py-1 rounded text-left font-mono text-[11px] transition cursor-pointer ${isActive
-                          ? "bg-accent-custom/10 text-accent-custom border-l-2 border-accent-custom font-medium"
-                          : "text-muted-custom hover:text-text-custom hover:bg-[#11161C]/50"
+                        ? "bg-accent-custom/10 text-accent-custom border-l-2 border-accent-custom font-medium"
+                        : "text-muted-custom hover:text-text-custom hover:bg-[#11161C]/50"
                         }`}
                     >
                       <span className="flex items-center space-x-2 truncate">
@@ -560,8 +568,8 @@ export default function App() {
                   key={file.id}
                   onClick={() => scrollToSection(file.id)}
                   className={`h-full flex items-center space-x-2 px-4 border-r border-[#1D232B] font-mono text-[11px] transition shrink-0 cursor-pointer ${isActive
-                      ? "bg-[#0B0F14] text-text-custom border-t-2 border-accent-custom font-semibold"
-                      : "text-muted-custom hover:text-text-custom hover:bg-[#0B0F14]/40"
+                    ? "bg-[#0B0F14] text-text-custom border-t-2 border-accent-custom font-semibold"
+                    : "text-muted-custom hover:text-text-custom hover:bg-[#0B0F14]/40"
                     }`}
                 >
                   <span>{getFileIcon(file.icon)}</span>
@@ -600,56 +608,57 @@ docker-compose up -d --build --scale worker=12`}
             </div>
 
             {/* Main scroll content block shifted by code gutter width */}
-            <div className="pl-4 pr-4 sm:pr-8 md:pl-16 md:pr-12 py-10 space-y-20 sm:space-y-28 max-w-7xl relative z-10">
+            <div className="pl-4 pr-4 sm:pr-8 md:pl-16 md:pr-6 pt-4 pb-10 sm:py-10 space-y-20 sm:space-y-28 w-full relative z-10">
               {/* HERO INTRO BLOCK */}
               <section
                 id="hero"
-                className="min-h-[80vh] flex flex-col justify-center relative bg-schematic py-8"
+                className="min-h-[80vh] flex items-center relative bg-schematic py-8"
               >
-                {/* Floating System Metadata */}
+                {/* Floating System Metadata — covers the full section absolutely */}
                 <FloatingMetadata systemTime={systemTime} />
 
-                <div className="space-y-6 max-w-4xl relative">
+                {/* Left: text content — takes ~55% on desktop, full width on mobile */}
+                <div className="w-full lg:w-[55%] space-y-7 sm:space-y-8 relative z-10">
                   <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#11161C] border border-border-custom rounded-full select-none">
                     <span className="w-2 h-2 rounded-full bg-success-custom animate-ping" />
                     <span className="text-[10px] font-mono text-muted-custom tracking-wide uppercase">
-                      Currently building next-gen AI workspaces
+                      Open To Work
                     </span>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="space-y-2">
                     <span className="text-sm font-mono text-accent-custom font-medium block">
                       Hi, I'm Ezekiel Samson.
                     </span>
-                    <h1 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-bold text-text-custom tracking-tight leading-[1.1] text-justify sm:text-left">
+                    <h1 className="text-3xl sm:text-6xl lg:text-7xl font-sans font-bold text-text-custom tracking-tight leading-[1.15] text-left">
                       Software Engineer building{" "}
                       <span className="text-accent-custom">
-                        intelligent products
+                        Data Driven Applications
                       </span>
                       .
                     </h1>
                   </div>
 
                   {/* Sub-typed rotating descriptions */}
-                  <div className="h-14 sm:h-10 flex items-center font-mono text-sm sm:text-base text-muted-custom select-none">
-                    <span className="text-success-custom mr-2 font-bold select-none">
+                  <div className="flex items-start font-mono text-sm sm:text-base text-muted-custom select-none">
+                    <span className="text-success-custom mr-2 font-bold select-none shrink-0">
                       &gt;
                     </span>
-                    <span className="transition duration-500 ease-in-out">
+                    <span className="transition duration-500 ease-in-out leading-snug">
                       {heroLines[heroIndex]}
                     </span>
-                    <span className="w-1.5 h-4 bg-accent-custom ml-1 animate-cursor-blink" />
+                    <span className="w-1.5 h-4 bg-accent-custom ml-1 animate-cursor-blink shrink-0 mt-0.5" />
                   </div>
 
                   {/* CTAs Button Deck */}
-                  <div className="flex flex-wrap gap-3.5 pt-4">
-                    <a
-                      href="#projects"
-                      className="px-5 py-3 rounded bg-accent-custom hover:bg-accent-hover text-white font-mono text-xs font-semibold transition shadow-lg flex items-center space-x-1.5"
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <button
+                      onClick={() => scrollToSection("experience")}
+                      className="px-5 py-3 rounded bg-accent-custom hover:bg-accent-hover text-white font-mono text-xs font-semibold transition shadow-lg flex items-center space-x-1.5 cursor-pointer"
                     >
-                      <span>View System Projects</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
+                      <Briefcase className="w-4 h-4" />
+                      <span>View Work Experience</span>
+                    </button>
 
                     <button
                       onClick={() => setTerminalOpen(true)}
@@ -667,198 +676,21 @@ docker-compose up -d --build --scale worker=12`}
                       <span>Let's Talk</span>
                     </a>
                   </div>
-                </div>
-              </section>
 
-              {/* FEATURED PROJECTS (THE CENTERPIECE) */}
-              <section id="projects" className="space-y-8 scroll-mt-24">
-                <div className="space-y-2 max-w-xl">
-                  <span className="text-[10px] font-mono tracking-widest text-accent-custom uppercase">
-                    Case Studies
-                  </span>
-                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-text-custom">
-                    Featured Core Projects
-                  </h2>
-                  <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
-                    Each project is built with real, production-ready
-                    engineering specifications. Hover on a system block to see
-                    the details, or click to open the case study document.
-                  </p>
-                </div>
-
-                {/* Projects Bento Deck (Grid) */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {projects.map((p) => (
-                    <div
-                      key={p.id}
-                      onClick={() => setSelectedProject(p)}
-                      className="group bg-secondary-custom/30 hover:bg-[#11161C]/50 border border-border-custom hover:border-accent-custom/40 p-5 rounded-lg flex flex-col justify-between h-[280px] cursor-pointer transition duration-300 hover:shadow-2xl hover:-translate-y-1 select-none"
+                  {/* Secondary link to projects */}
+                  <div className="pt-1">
+                    <a
+                      href="#projects"
+                      className="inline-flex items-center space-x-1 text-xs font-mono text-muted-custom hover:text-accent-custom transition group"
                     >
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[9px] font-mono text-accent-custom uppercase tracking-wider bg-accent-custom/10 px-2 py-0.5 rounded border border-accent-custom/20">
-                            {p.category}
-                          </span>
-                          <ArrowUpRight className="w-4 h-4 text-muted-custom group-hover:text-accent-custom transition duration-200" />
-                        </div>
-                        <div className="space-y-1.5">
-                          <h3 className="text-lg font-sans font-bold text-text-custom group-hover:text-accent-custom transition duration-200">
-                            {p.title}
-                          </h3>
-                          <p className="text-xs text-muted-custom font-sans leading-relaxed line-clamp-3 text-justify">
-                            {p.tagline}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="space-y-3 pt-4 border-t border-border-custom/30">
-                        {/* Revealable tech stack tags */}
-                        <div className="flex flex-wrap gap-1">
-                          {p.techStack.slice(0, 4).map((tech) => (
-                            <span
-                              key={tech}
-                              className="text-[9px] font-mono text-muted-custom/80 bg-[#0B0F14]/50 border border-border-custom/50 px-1.5 py-0.5 rounded"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                          {p.techStack.length > 4 && (
-                            <span className="text-[9px] font-mono text-muted-custom/60 px-1 py-0.5 rounded">
-                              +{p.techStack.length - 4}
-                            </span>
-                          )}
-                        </div>
-                        <div className="flex items-center justify-between font-mono text-[10px] text-muted-custom">
-                          <span>read_case_study.md</span>
-                          <span className="text-accent-custom opacity-0 group-hover:opacity-100 transition duration-300">
-                            expand_window
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              {/* CURRENT FOCUS */}
-              <section id="focus" className="space-y-8 scroll-mt-24">
-                <div className="space-y-2 max-w-xl">
-                  <span className="text-[10px] font-mono tracking-widest text-accent-custom uppercase">
-                    Operational State
-                  </span>
-                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-text-custom">
-                    Active Development Focus
-                  </h2>
-                  <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
-                    Rather than a static lists of skill terms, these are the
-                    active technical tracks Ezekiel is developing, deploying,
-                    and optimizing today.
-                  </p>
+                      <span>View projects</span>
+                      <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition duration-200" />
+                    </a>
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {focusAreas.map((focus) => {
-                    const getFocusIcon = (title: string) => {
-                      if (title.includes("AI"))
-                        return <Cpu className="w-5 h-5 text-purple-400" />;
-                      if (title.includes("Dist"))
-                        return <Network className="w-5 h-5 text-blue-400" />;
-                      if (title.includes("Rust"))
-                        return <Zap className="w-5 h-5 text-amber-500" />;
-                      return <Compass className="w-5 h-5 text-emerald-400" />;
-                    };
-
-                    return (
-                      <div
-                        key={focus.title}
-                        className="bg-secondary-custom/25 border border-border-custom/80 p-5 rounded-lg space-y-4 hover:border-border-custom transition duration-200 select-none"
-                      >
-                        <div className="flex items-center justify-between">
-                          <div className="p-2 rounded bg-border-custom/40">
-                            {getFocusIcon(focus.title)}
-                          </div>
-                          <span className="w-1.5 h-1.5 bg-success-custom rounded-full" />
-                        </div>
-                        <div className="space-y-1.5">
-                          <h3 className="font-sans font-bold text-sm sm:text-base text-text-custom">
-                            {focus.title}
-                          </h3>
-                          <p className="text-xs text-muted-custom font-sans leading-relaxed text-justify line-clamp-3">
-                            {focus.description}
-                          </p>
-                        </div>
-
-                        <div className="pt-3 border-t border-border-custom/20 space-y-1.5">
-                          <span className="text-[9px] font-mono text-muted-custom/40 uppercase tracking-wider block">
-                            Key Subfields
-                          </span>
-                          <div className="flex flex-wrap gap-1">
-                            {focus.details.map((det) => (
-                              <span
-                                key={det}
-                                className="text-[9px] font-mono text-muted-custom bg-[#0B0F14]/40 border border-border-custom/50 px-1.5 py-0.5 rounded"
-                              >
-                                {det}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-
-              {/* ENGINEERING PHILOSOPHY (WITH INTERACTIVE CODE EXAMPLES) */}
-              <section id="philosophy" className="space-y-8 scroll-mt-24">
-                <div className="space-y-2 max-w-xl">
-                  <span className="text-[10px] font-mono tracking-widest text-accent-custom uppercase">
-                    Architecture & Mindset
-                  </span>
-                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-text-custom">
-                    Engineering Philosophy
-                  </h2>
-                  <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
-                    How an engineer thinks determines the lifespan of the
-                    software. Ezekiel focuses on decoupled structures, human
-                    readability, and robust deployment pipelines.
-                  </p>
-                </div>
-
-                <div className="space-y-8">
-                  {philosophyList.map((ph, i) => (
-                    <div
-                      key={ph.title}
-                      className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center border-l-2 border-border-custom pl-6 sm:pl-8 ml-2"
-                    >
-                      <div className="space-y-3">
-                        <span className="text-[10px] font-mono text-accent-custom">
-                          0{i + 1}_PRIN_STATEMENT.sh
-                        </span>
-                        <h3 className="font-sans font-bold text-lg sm:text-xl text-text-custom">
-                          {ph.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-muted-custom leading-relaxed text-justify">
-                          {ph.description}
-                        </p>
-                        <p className="text-xs text-accent-custom italic font-mono">
-                          "{ph.tagline}"
-                        </p>
-                      </div>
-
-                      {/* Micro code playground display block */}
-                      <div className="bg-[#0B0F14] border border-border-custom rounded-lg shadow-xl overflow-hidden flex flex-col h-[200px]">
-                        <div className="bg-[#11161C] px-3.5 py-2.5 border-b border-border-custom flex items-center justify-between font-mono text-[10px] text-muted-custom select-none">
-                          <span>code_example_{i + 1}.ts</span>
-                          <span className="text-[#00D084]">Read-only</span>
-                        </div>
-                        <pre className="flex-1 p-4 overflow-auto font-mono text-[10px] text-muted-custom leading-relaxed custom-scrollbar text-left select-text">
-                          <code>{ph.snippet}</code>
-                        </pre>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                {/* Right: spacer that the floating cards inhabit on desktop */}
+                <div className="hidden lg:block lg:w-[45%] h-full" aria-hidden="true" />
               </section>
 
               {/* EXPERIENCE TIMELINE */}
@@ -878,24 +710,6 @@ docker-compose up -d --build --scale worker=12`}
                 </div>
 
                 <Timeline />
-              </section>
-
-              {/* TECH STACK CLASSIFIER */}
-              <section id="stack" className="space-y-8 scroll-mt-24">
-                <div className="space-y-2 max-w-xl">
-                  <span className="text-[10px] font-mono tracking-widest text-accent-custom uppercase">
-                    Inventory
-                  </span>
-                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-text-custom">
-                    Systems Tech Stack
-                  </h2>
-                  <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
-                    Decoupled into structural layers. Click the tabs to filter
-                    Ezekiel Samson's relative proficiency across systems.
-                  </p>
-                </div>
-
-                <InteractiveStack />
               </section>
 
               {/* OPEN SOURCE HIGHLIGHTS (CREATIVE GITHUB CONTRIBS MATRIX) */}
@@ -1028,6 +842,215 @@ docker-compose up -d --build --scale worker=12`}
                       </div>
                     </div>
                   </div>
+                </div>
+              </section>
+
+              {/* CURRENT FOCUS */}
+              <section id="focus" className="space-y-8 scroll-mt-24">
+                <div className="space-y-2 max-w-xl">
+                  <span className="text-[10px] font-mono tracking-widest text-accent-custom uppercase">
+                    Operational State
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-text-custom">
+                    Active Development Focus
+                  </h2>
+                  <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
+                    Rather than a static lists of skill terms, these are the
+                    active technical tracks Ezekiel is developing, deploying,
+                    and optimizing today.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {focusAreas.map((focus) => {
+                    const getFocusIcon = (title: string) => {
+                      if (title.includes("AI"))
+                        return <Cpu className="w-5 h-5 text-purple-400" />;
+                      if (title.includes("Dist"))
+                        return <Network className="w-5 h-5 text-blue-400" />;
+                      if (title.includes("Rust"))
+                        return <Zap className="w-5 h-5 text-amber-500" />;
+                      return <Compass className="w-5 h-5 text-emerald-400" />;
+                    };
+
+                    return (
+                      <div
+                        key={focus.title}
+                        className="bg-secondary-custom/25 border border-border-custom/80 p-5 rounded-lg space-y-4 hover:border-border-custom transition duration-200 select-none"
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="p-2 rounded bg-border-custom/40">
+                            {getFocusIcon(focus.title)}
+                          </div>
+                          <span className="w-1.5 h-1.5 bg-success-custom rounded-full" />
+                        </div>
+                        <div className="space-y-1.5">
+                          <h3 className="font-sans font-bold text-sm sm:text-base text-text-custom">
+                            {focus.title}
+                          </h3>
+                          <p className="text-xs text-muted-custom font-sans leading-relaxed text-justify line-clamp-3">
+                            {focus.description}
+                          </p>
+                        </div>
+
+                        <div className="pt-3 border-t border-border-custom/20 space-y-1.5">
+                          <span className="text-[9px] font-mono text-muted-custom/40 uppercase tracking-wider block">
+                            Key Subfields
+                          </span>
+                          <div className="flex flex-wrap gap-1">
+                            {focus.details.map((det) => (
+                              <span
+                                key={det}
+                                className="text-[9px] font-mono text-muted-custom bg-[#0B0F14]/40 border border-border-custom/50 px-1.5 py-0.5 rounded"
+                              >
+                                {det}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* TECH STACK CLASSIFIER */}
+              <section id="stack" className="space-y-8 scroll-mt-24">
+                <div className="space-y-2 max-w-xl">
+                  <span className="text-[10px] font-mono tracking-widest text-accent-custom uppercase">
+                    Inventory
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-text-custom">
+                    Systems Tech Stack
+                  </h2>
+                  <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
+                    Decoupled into structural layers. Click the tabs to filter
+                    Ezekiel Samson's relative proficiency across systems.
+                  </p>
+                </div>
+
+                <InteractiveStack />
+              </section>
+
+              {/* ENGINEERING PHILOSOPHY (WITH INTERACTIVE CODE EXAMPLES) */}
+              <section id="philosophy" className="space-y-8 scroll-mt-24">
+                <div className="space-y-2 max-w-xl">
+                  <span className="text-[10px] font-mono tracking-widest text-accent-custom uppercase">
+                    Architecture & Mindset
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-text-custom">
+                    Engineering Philosophy
+                  </h2>
+                  <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
+                    How an engineer thinks determines the lifespan of the
+                    software. Ezekiel focuses on decoupled structures, human
+                    readability, and robust deployment pipelines.
+                  </p>
+                </div>
+
+                <div className="space-y-8">
+                  {philosophyList.map((ph, i) => (
+                    <div
+                      key={ph.title}
+                      className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center border-l-2 border-border-custom pl-6 sm:pl-8 ml-2"
+                    >
+                      <div className="space-y-3">
+                        <span className="text-[10px] font-mono text-accent-custom">
+                          0{i + 1}_PRIN_STATEMENT.sh
+                        </span>
+                        <h3 className="font-sans font-bold text-lg sm:text-xl text-text-custom">
+                          {ph.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-muted-custom leading-relaxed text-justify">
+                          {ph.description}
+                        </p>
+                        <p className="text-xs text-accent-custom italic font-mono">
+                          "{ph.tagline}"
+                        </p>
+                      </div>
+
+                      {/* Micro code playground display block */}
+                      <div className="bg-[#0B0F14] border border-border-custom rounded-lg shadow-xl overflow-hidden flex flex-col h-[200px]">
+                        <div className="bg-[#11161C] px-3.5 py-2.5 border-b border-border-custom flex items-center justify-between font-mono text-[10px] text-muted-custom select-none">
+                          <span>code_example_{i + 1}.ts</span>
+                          <span className="text-[#00D084]">Read-only</span>
+                        </div>
+                        <pre className="flex-1 p-4 overflow-auto font-mono text-[10px] text-muted-custom leading-relaxed custom-scrollbar text-left select-text">
+                          <code>{ph.snippet}</code>
+                        </pre>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* FEATURED PROJECTS (THE CENTERPIECE) */}
+              <section id="projects" className="space-y-8 scroll-mt-24">
+                <div className="space-y-2 max-w-xl">
+                  <span className="text-[10px] font-mono tracking-widest text-accent-custom uppercase">
+                    Case Studies
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl font-sans font-bold text-text-custom">
+                    Featured Core Projects
+                  </h2>
+                  <p className="text-sm text-muted-custom font-sans leading-relaxed text-justify">
+                    Each project is built with real, production-ready
+                    engineering specifications. Hover on a system block to see
+                    the details, or click to open the case study document.
+                  </p>
+                </div>
+
+                {/* Projects Bento Deck (Grid) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {projects.map((p) => (
+                    <div
+                      key={p.id}
+                      onClick={() => setSelectedProject(p)}
+                      className="group bg-secondary-custom/30 hover:bg-[#11161C]/50 border border-border-custom hover:border-accent-custom/40 p-5 rounded-lg flex flex-col justify-between h-[280px] cursor-pointer transition duration-300 hover:shadow-2xl hover:-translate-y-1 select-none"
+                    >
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[9px] font-mono text-accent-custom uppercase tracking-wider bg-accent-custom/10 px-2 py-0.5 rounded border border-accent-custom/20">
+                            {p.category}
+                          </span>
+                          <ArrowUpRight className="w-4 h-4 text-muted-custom group-hover:text-accent-custom transition duration-200" />
+                        </div>
+                        <div className="space-y-1.5">
+                          <h3 className="text-lg font-sans font-bold text-text-custom group-hover:text-accent-custom transition duration-200">
+                            {p.title}
+                          </h3>
+                          <p className="text-xs text-muted-custom font-sans leading-relaxed line-clamp-3 text-justify">
+                            {p.tagline}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 pt-4 border-t border-border-custom/30">
+                        {/* Revealable tech stack tags */}
+                        <div className="flex flex-wrap gap-1">
+                          {p.techStack.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="text-[9px] font-mono text-muted-custom/80 bg-[#0B0F14]/50 border border-border-custom/50 px-1.5 py-0.5 rounded"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                          {p.techStack.length > 4 && (
+                            <span className="text-[9px] font-mono text-muted-custom/60 px-1 py-0.5 rounded">
+                              +{p.techStack.length - 4}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center justify-between font-mono text-[10px] text-muted-custom">
+                          <span>read_case_study.md</span>
+                          <span className="text-accent-custom opacity-0 group-hover:opacity-100 transition duration-300">
+                            expand_window
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -1314,116 +1337,7 @@ docker-compose up -d --build --scale worker=12`}
           </main>
         </div>
 
-        {/* RIGHT SIDEBAR: SYSTEM DETAILED METRICS / INSPECTOR */}
-        <aside className="w-64 bg-[#11161C]/25 border-l border-[#1D232B] hidden xl:flex flex-col shrink-0 overflow-y-auto custom-scrollbar select-none text-xs">
-          <div className="p-3 border-b border-border-custom text-[10px] font-mono font-bold uppercase tracking-wider text-muted-custom flex items-center justify-between">
-            <span>Inspector & Status</span>
-            <span className="w-2 h-2 bg-success-custom rounded-full animate-pulse" />
-          </div>
 
-          <div className="p-4 space-y-5 flex-1">
-            {/* Live CPU / MEM Tickers */}
-            <div className="space-y-3">
-              <div className="text-[9px] font-mono text-muted-custom uppercase">
-                Resource Telemetry
-              </div>
-              <div className="space-y-2 font-mono text-[11px] text-text-custom">
-                <div className="flex justify-between items-center bg-[#11161C]/40 p-2 rounded border border-border-custom/30">
-                  <span className="text-muted-custom">CPU usage:</span>
-                  <span className="text-success-custom font-semibold">
-                    {telemetry.cpu}%
-                  </span>
-                </div>
-                <div className="flex justify-between items-center bg-[#11161C]/40 p-2 rounded border border-border-custom/30">
-                  <span className="text-muted-custom">Heap alloc:</span>
-                  <span className="text-accent-custom font-semibold">
-                    {telemetry.memory} MB
-                  </span>
-                </div>
-                <div className="flex justify-between items-center bg-[#11161C]/40 p-2 rounded border border-border-custom/30">
-                  <span className="text-muted-custom">Thread latency:</span>
-                  <span className="text-[#3B82F6] font-semibold">
-                    {telemetry.latency}ms
-                  </span>
-                </div>
-                <div className="flex justify-between items-center bg-[#11161C]/40 p-2 rounded border border-border-custom/30">
-                  <span className="text-muted-custom">Temp:</span>
-                  <span className="text-orange-400 font-semibold">
-                    {telemetry.temp}°C
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick architectural design principles */}
-            <div className="space-y-2">
-              <div className="text-[9px] font-mono text-muted-custom uppercase">
-                Architecture Rules
-              </div>
-              <div className="space-y-1.5 text-[11px]">
-                <div className="flex items-start space-x-2 text-muted-custom">
-                  <span className="text-accent-custom font-bold">1.</span>
-                  <span>
-                    Decouple complex state to ensure runtime efficiency.
-                  </span>
-                </div>
-                <div className="flex items-start space-x-2 text-muted-custom">
-                  <span className="text-accent-custom font-bold">2.</span>
-                  <span>Optimize critical hot paths in core systems.</span>
-                </div>
-                <div className="flex items-start space-x-2 text-muted-custom">
-                  <span className="text-accent-custom font-bold">3.</span>
-                  <span>Type-safety over rapid unvalidated mocks.</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Micro Quick Navigation Badge Grid */}
-            <div className="space-y-2">
-              <div className="text-[9px] font-mono text-muted-custom uppercase">
-                System Modules
-              </div>
-              <div className="grid grid-cols-2 gap-1.5 font-mono text-[9px]">
-                <button
-                  onClick={() => scrollToSection("hero")}
-                  className="p-1 rounded bg-[#11161C] border border-border-custom/50 hover:border-accent-custom/50 text-left truncate text-muted-custom hover:text-text-custom cursor-pointer"
-                >
-                  home.tsx
-                </button>
-                <button
-                  onClick={() => scrollToSection("projects")}
-                  className="p-1 rounded bg-[#11161C] border border-border-custom/50 hover:border-accent-custom/50 text-left truncate text-muted-custom hover:text-text-custom cursor-pointer"
-                >
-                  projects.rs
-                </button>
-                <button
-                  onClick={() => scrollToSection("focus")}
-                  className="p-1 rounded bg-[#11161C] border border-border-custom/50 hover:border-accent-custom/50 text-left truncate text-muted-custom hover:text-text-custom cursor-pointer"
-                >
-                  expertise.json
-                </button>
-                <button
-                  onClick={() => scrollToSection("experience")}
-                  className="p-1 rounded bg-[#11161C] border border-border-custom/50 hover:border-accent-custom/50 text-left truncate text-muted-custom hover:text-text-custom cursor-pointer"
-                >
-                  experience.md
-                </button>
-                <button
-                  onClick={() => scrollToSection("blog")}
-                  className="p-1 rounded bg-[#11161C] border border-border-custom/50 hover:border-accent-custom/50 text-left truncate text-muted-custom hover:text-text-custom cursor-pointer"
-                >
-                  blog.mdx
-                </button>
-                <button
-                  onClick={() => scrollToSection("contact")}
-                  className="p-1 rounded bg-[#11161C] border border-border-custom/50 hover:border-accent-custom/50 text-left truncate text-muted-custom hover:text-text-custom cursor-pointer"
-                >
-                  contact.json
-                </button>
-              </div>
-            </div>
-          </div>
-        </aside>
       </div>
 
       {/* BOTTOM STATUS BAR */}

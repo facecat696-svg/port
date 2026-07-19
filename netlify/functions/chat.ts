@@ -26,27 +26,61 @@ arena battler, React/Node/Express/PostgreSQL/Solidity, built solo).
 Education: B.Sc Petroleum Engineering, University of Ibadan (2016–2021).`;
 
 export const handler: Handler = async (event) => {
-  const { message, history } = JSON.parse(event.body || "{}");
+  try {
+    const { message, history } = JSON.parse(event.body || "{}");
 
-  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      model: "meta-llama/llama-3.1-8b-instruct:free",
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        ...history.map((h: any) => ({ role: h.role === "model" ? "assistant" : "user", content: h.content })),
-        { role: "user", content: message }
-      ]
-    })
-  });
+    if (!message) {
+      return {
+        statusCode: 400,
+        body: JSON.stringify({ error: "Message parameter is required" })
+      };
+    }
 
-  const data = await res.json();
-  return {
-    statusCode: 200,
-    body: JSON.stringify({ text: data.choices?.[0]?.message?.content ?? "Sorry, I couldn't process that." })
-  };
+    if (!process.env.OPENROUTER_API_KEY) {
+      console.error("[netlify-chat] OPENROUTER_API_KEY is not configured");
+      return {
+        statusCode: 500,
+        body: JSON.stringify({ error: "OpenRouter API key is not configured" })
+      };
+    }
+
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: "nvidia/nemotron-3-ultra-550b-a55b:free",
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          ...history.map((h: any) => ({ role: h.role === "model" ? "assistant" : "user", content: h.content })),
+          { role: "user", content: message }
+        ]
+      })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      const detail = data?.error?.message || "OpenRouter request failed";
+      console.error("[netlify-chat] OpenRouter request failed", { status: res.status, detail });
+      return {
+        statusCode: res.status,
+        body: JSON.stringify({ error: "OpenRouter request failed", details: detail })
+      };
+    }
+
+    return {
+      statusCode: 200,
+      body: JSON.stringify({ text: data.choices?.[0]?.message?.content ?? "Sorry, I couldn't process that." })
+    };
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error("[netlify-chat] Unexpected error", { message });
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ error: "Unexpected AI chat error", details: message })
+    };
+  }
 };
