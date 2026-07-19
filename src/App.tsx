@@ -511,45 +511,50 @@ export default function App() {
                 <Activity className="w-3 h-3 text-success-custom" />
                 <span>Ezekiel Core Tasks</span>
               </div>
-              <div className="space-y-2 select-none text-[10px]">
+              <div className="space-y-3 select-none text-[10px]">
                 <div>
                   <div className="flex justify-between text-muted-custom mb-1">
-                    <span>AI Agent Grounding</span>
-                    <span className="text-accent-custom font-semibold">
-                      87%
-                    </span>
+                    <span>LLM Inference Pipeline</span>
+                    <span className="text-accent-custom font-semibold">88%</span>
                   </div>
                   <div className="h-1 bg-[#11161C] rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-accent-custom rounded-full"
-                      style={{ width: "87%" }}
-                    ></div>
+                    <div className="h-full bg-accent-custom rounded-full" style={{ width: "88%" }}></div>
                   </div>
                 </div>
                 <div>
                   <div className="flex justify-between text-muted-custom mb-1">
-                    <span>Oxyde Engine (Rust)</span>
-                    <span className="text-success-custom font-semibold">
-                      94%
-                    </span>
+                    <span>Oxyde Rust SDK</span>
+                    <span className="text-success-custom font-semibold">95%</span>
                   </div>
                   <div className="h-1 bg-[#11161C] rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-success-custom rounded-full"
-                      style={{ width: "94%" }}
-                    ></div>
+                    <div className="h-full bg-success-custom rounded-full" style={{ width: "95%" }}></div>
                   </div>
                 </div>
                 <div>
                   <div className="flex justify-between text-muted-custom mb-1">
-                    <span>Database Indexing</span>
-                    <span className="text-purple-400 font-semibold">72%</span>
+                    <span>PostgreSQL Optimization</span>
+                    <span className="text-purple-400 font-semibold">82%</span>
                   </div>
                   <div className="h-1 bg-[#11161C] rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-purple-400 rounded-full"
-                      style={{ width: "72%" }}
-                    ></div>
+                    <div className="h-full bg-purple-400 rounded-full" style={{ width: "82%" }}></div>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between text-muted-custom mb-1">
+                    <span>WebSockets / Real-time</span>
+                    <span className="text-blue-400 font-semibold">90%</span>
+                  </div>
+                  <div className="h-1 bg-[#11161C] rounded-full overflow-hidden">
+                    <div className="h-full bg-blue-400 rounded-full" style={{ width: "90%" }}></div>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between text-muted-custom mb-1">
+                    <span>Backend APIs</span>
+                    <span className="text-orange-400 font-semibold">92%</span>
+                  </div>
+                  <div className="h-1 bg-[#11161C] rounded-full overflow-hidden">
+                    <div className="h-full bg-orange-400 rounded-full" style={{ width: "92%" }}></div>
                   </div>
                 </div>
               </div>
@@ -618,15 +623,15 @@ docker-compose up -d --build --scale worker=12`}
                 <FloatingMetadata systemTime={systemTime} />
 
                 {/* Left: text content — takes ~55% on desktop, full width on mobile */}
-                <div className="w-full lg:w-[55%] space-y-7 sm:space-y-8 relative z-10">
-                  <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#11161C] border border-border-custom rounded-full select-none">
+                <div className="w-full lg:w-[55%] space-y-7 sm:space-y-8 relative z-10 pointer-events-none">
+                  <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#11161C] border border-border-custom rounded-full select-none pointer-events-auto">
                     <span className="w-2 h-2 rounded-full bg-success-custom animate-ping" />
                     <span className="text-[10px] font-mono text-muted-custom tracking-wide uppercase">
                       Open To Work
                     </span>
                   </div>
 
-                  <div className="space-y-2">
+                  <div className="space-y-2 pointer-events-auto">
                     <span className="text-sm font-mono text-accent-custom font-medium block">
                       Hi, I'm Ezekiel Samson.
                     </span>
@@ -640,7 +645,7 @@ docker-compose up -d --build --scale worker=12`}
                   </div>
 
                   {/* Sub-typed rotating descriptions */}
-                  <div className="flex items-start font-mono text-sm sm:text-base text-muted-custom select-none">
+                  <div className="flex items-start font-mono text-sm sm:text-base text-muted-custom select-none pointer-events-auto">
                     <span className="text-success-custom mr-2 font-bold select-none shrink-0">
                       &gt;
                     </span>
@@ -651,7 +656,7 @@ docker-compose up -d --build --scale worker=12`}
                   </div>
 
                   {/* CTAs Button Deck */}
-                  <div className="flex flex-wrap gap-3 pt-2">
+                  <div className="flex flex-wrap gap-3 pt-2 pointer-events-auto">
                     <button
                       onClick={() => scrollToSection("experience")}
                       className="px-5 py-3 rounded bg-accent-custom hover:bg-accent-hover text-white font-mono text-xs font-semibold transition shadow-lg flex items-center space-x-1.5 cursor-pointer"
@@ -678,7 +683,7 @@ docker-compose up -d --build --scale worker=12`}
                   </div>
 
                   {/* Secondary link to projects */}
-                  <div className="pt-1">
+                  <div className="pt-1 pointer-events-auto">
                     <a
                       href="#projects"
                       className="inline-flex items-center space-x-1 text-xs font-mono text-muted-custom hover:text-accent-custom transition group"

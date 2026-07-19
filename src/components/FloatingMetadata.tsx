@@ -200,16 +200,16 @@ export default function FloatingMetadata({ systemTime: _systemTime }: { systemTi
   return (
     <div
       className="absolute inset-0 overflow-hidden pointer-events-none z-0"
-      onClick={handleClick}
-      style={{ pointerEvents: phase === "floating" ? "auto" : "none" }}
     >
       {cards.map((card, i) => {
         const meta = METRICS.find((m) => m.id === card.id)!;
         return (
           <div
             key={card.id}
+            onClick={handleClick}
             className="absolute hidden md:block select-none cursor-pointer transition-opacity duration-500"
             style={{
+              pointerEvents: phase === "floating" ? "auto" : "none",
               left: `${card.x}%`,
               top: `${card.y}%`,
               width: `${CARD_W}%`,

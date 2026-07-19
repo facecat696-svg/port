@@ -19,7 +19,7 @@ export default function TerminalWindow({ isOpen, onClose }: TerminalWindowProps)
       command: "system-init",
       output: (
         <div className="text-muted-custom space-y-1">
-          <p className="text-success-custom font-semibold">⚡ Ezekiel Portfolio OS v2.6.4 Online</p>
+          <p className="text-success-custom font-semibold">⚡ Ezekiel Portfolio OS v1.3.2 Online</p>
           <p>Type <span className="text-accent-custom font-bold">help</span> to view all available commands.</p>
           <p>Press <span className="text-accent-custom font-bold">CTRL + `</span> to toggle this terminal anywhere.</p>
         </div>
@@ -271,9 +271,8 @@ export default function TerminalWindow({ isOpen, onClose }: TerminalWindowProps)
     <div className="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
       <div
         id="terminal-card"
-        className={`bg-[#0B0F14] border border-border-custom rounded-lg shadow-2xl flex flex-col overflow-hidden transition-all duration-300 ${
-          isMaximized ? "w-full h-full" : "w-full max-w-3xl h-[450px]"
-        }`}
+        className={`bg-[#0B0F14] border border-border-custom rounded-lg shadow-2xl flex flex-col overflow-hidden transition-all duration-300 ${isMaximized ? "w-full h-full" : "w-full max-w-3xl h-[450px]"
+          }`}
       >
         {/* Terminal Header Bar */}
         <div className="bg-[#11161C] px-4 py-3 border-b border-border-custom flex items-center justify-between select-none">
