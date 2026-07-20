@@ -328,6 +328,7 @@ export default function App() {
   return (
     <div
       className={`h-screen flex flex-col bg-[#0B0F14] text-text-custom selection:bg-accent-custom/30 overflow-hidden relative ${konamiUnlocked ? "bg-dot-matrix" : ""}`}
+      style={{ height: "100dvh" }}
     >
       {/* Konami Unlock Banner */}
       {showUnlockBanner && (
@@ -457,7 +458,7 @@ export default function App() {
 
         {/* LEFT SIDEBAR: FILE EXPLORER */}
         <aside
-          className={`w-60 bg-[#0B0F14] border-r border-[#1D232B] flex flex-col shrink-0 select-none z-30 transition-transform lg:translate-x-0 lg:static absolute top-0 bottom-0 left-0 ${explorerOpen ? "translate-x-0" : "-translate-x-full lg:flex"}`}
+          className={`w-60 bg-[#0B0F14] border-r border-[#1D232B] flex flex-col shrink-0 select-none z-30 transition-transform lg:translate-x-0 lg:static fixed top-12 bottom-6 left-0 ${explorerOpen ? "translate-x-0" : "-translate-x-full lg:flex"}`}
         >
           <div className="p-3 border-b border-border-custom flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-muted-custom">
             <span className="flex items-center space-x-1.5">
@@ -465,7 +466,7 @@ export default function App() {
               <span>Workspace Explorer</span>
             </span>
             <span className="text-[9px] text-accent-custom font-normal lowercase">
-              v3.1.2
+              v1.3.2
             </span>
           </div>
 

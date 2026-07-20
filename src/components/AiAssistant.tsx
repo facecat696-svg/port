@@ -144,12 +144,12 @@ export default function AiAssistant({ isOpen, onToggle }: AiAssistantProps) {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end select-none">
-      {/* Expanded Chat Box */}
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end select-none">      {/* Expanded Chat Box */}
       {isOpen && (
         <div
           id="ai-chat-card"
-          className="bg-[#0B0F14] border border-border-custom rounded-lg shadow-2xl w-[350px] sm:w-[400px] h-[500px] flex flex-col overflow-hidden mb-4 transition-all duration-300 transform scale-100 origin-bottom-right"
+          className="bg-[#0B0F14] border border-border-custom rounded-lg shadow-2xl w-[calc(100vw-3rem)] sm:w-[400px] h-[min(70vh,500px)] sm:h-[500px] flex flex-col overflow-hidden mb-4 transition-all duration-300 transform scale-100 origin-bottom-right"
+          style={{ maxHeight: "calc(100dvh - 7rem)" }}
         >
           {/* Chat Header */}
           <div className="bg-[#11161C] border-b border-border-custom px-4 py-3 flex items-center justify-between">
@@ -195,11 +195,10 @@ export default function AiAssistant({ isOpen, onToggle }: AiAssistantProps) {
                       </div>
                     )}
                     <div
-                      className={`p-3 rounded-lg font-sans border ${
-                        isUser
-                          ? "bg-accent-custom/10 border-accent-custom/20 text-text-custom rounded-tr-none"
-                          : "bg-secondary-custom border-border-custom text-text-custom rounded-tl-none whitespace-pre-wrap"
-                      }`}
+                      className={`p-3 rounded-lg font-sans border ${isUser
+                        ? "bg-accent-custom/10 border-accent-custom/20 text-text-custom rounded-tr-none"
+                        : "bg-secondary-custom border-border-custom text-text-custom rounded-tl-none whitespace-pre-wrap"
+                        }`}
                     >
                       {m.content}
                     </div>
@@ -269,11 +268,10 @@ export default function AiAssistant({ isOpen, onToggle }: AiAssistantProps) {
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
-              className={`p-1.5 rounded transition ${
-                input.trim() && !isLoading
-                  ? "bg-accent-custom text-white hover:bg-accent-hover"
-                  : "bg-border-custom text-muted-custom/40 cursor-not-allowed"
-              }`}
+              className={`p-1.5 rounded transition ${input.trim() && !isLoading
+                ? "bg-accent-custom text-white hover:bg-accent-hover"
+                : "bg-border-custom text-muted-custom/40 cursor-not-allowed"
+                }`}
             >
               <Send className="w-3.5 h-3.5" />
             </button>
@@ -289,7 +287,7 @@ export default function AiAssistant({ isOpen, onToggle }: AiAssistantProps) {
       >
         <div className="absolute inset-0 w-full h-full rounded-full bg-accent-custom/20 animate-ping group-hover:animate-none" />
         {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
-        
+
         {/* Subtle tooltip glow */}
         <span className="absolute -top-10 right-0 bg-secondary-custom border border-border-custom text-text-custom text-[10px] font-sans px-2.5 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none whitespace-nowrap">
           💬 Ask Ezekiel Samson (AI)
